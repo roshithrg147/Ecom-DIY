@@ -12,12 +12,20 @@ const port = process.env.PORT || 4001;
 app.use(cors());
 app.use(express.json());
 
+function requireEnv(name: string): string {
+  const value = process.env[name];
+  if (!value) {
+    throw new Error(`${name} is required`);
+  }
+  return value;
+}
+
 // Database connection
 const pool = new Pool({
   user: process.env.DB_USER || 'ecom_user',
   host: process.env.DB_HOST || 'localhost',
   database: process.env.DB_NAME || 'ecom_db',
-  password: process.env.DB_PASSWORD || 'ecom_password',
+  password: requireEnv('DB_PASSWORD'),
   port: parseInt(process.env.DB_PORT || '5432', 10),
 });
 

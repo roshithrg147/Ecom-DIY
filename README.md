@@ -14,6 +14,7 @@ Start the data layer and message brokers using Docker Compose:
 ```bash
 docker compose up -d
 ```
+Before starting the stack, copy `.env.example` to `.env` and set the required database passwords.
 This provisions:
 - PostgreSQL (Primary DB) on port `5432`
 - Redis (Session/Cart cache) on port `6379`
